@@ -278,7 +278,7 @@ export default function Home() {
         <section className="workspace">
           <header className="hero hero-flat">
             <div>
-              <div className="eyebrow">Observatório Zodiacal</div>
+              <div className="eyebrow">Observatório Zodíaco</div>
               <h2>Repositório protegido das constelações</h2>
               <p>Apenas pessoas autorizadas acessam o repositório. Editores podem alterar dashboards; visualizadores acessam somente leitura.</p>
             </div>

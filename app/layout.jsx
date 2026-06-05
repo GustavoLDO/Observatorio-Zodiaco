@@ -1,7 +1,7 @@
 import './globals.css';
 
 export const metadata = {
-  title: 'Observatório Zodiacal · Dashboards',
+  title: 'Observatório Zodiaco · Dashboards',
   description: 'Repositório profissional de dashboards por constelação do zodíaco.',
 };
 
