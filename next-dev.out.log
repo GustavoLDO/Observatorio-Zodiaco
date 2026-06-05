@@ -1,0 +1,37 @@
+
+> dev
+> next dev
+
+   ▲ Next.js 15.5.19
+   - Local:        http://localhost:3000
+   - Network:      http://192.168.15.6:3000
+
+ ✓ Starting...
+ ✓ Ready in 4.1s
+ ○ Compiling / ...
+ ✓ Compiled / in 946ms (530 modules)
+ GET / 200 in 671ms
+ GET / 200 in 1613ms
+ ○ Compiling /api/auth/me ...
+ ✓ Compiled /api/auth/me in 856ms (558 modules)
+ GET /api/auth/me 401 in 1019ms
+ ✓ Compiled /api/auth/login in 246ms (560 modules)
+ POST /api/auth/login 200 in 322ms
+ ✓ Compiled /api/dashboards in 205ms (562 modules)
+ GET /api/dashboards 200 in 261ms
+ ✓ Compiled /api/auth/logout in 186ms (564 modules)
+ POST /api/auth/logout 200 in 242ms
+ POST /api/auth/login 401 in 14ms
+ POST /api/auth/login 401 in 12ms
+ GET / 200 in 262ms
+ POST /api/auth/login 200 in 16ms
+ GET /api/dashboards 200 in 27ms
+ POST /api/auth/logout 200 in 20ms
+ POST /api/auth/login 200 in 20ms
+ GET /api/dashboards 200 in 29ms
+ POST /api/auth/logout 200 in 10ms
+ POST /api/auth/login 200 in 12ms
+ GET /api/dashboards 200 in 11ms
+ POST /api/auth/logout 200 in 10ms
+ GET / 200 in 491ms
+ GET /api/auth/me 401 in 202ms

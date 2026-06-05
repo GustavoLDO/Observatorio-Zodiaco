@@ -1,0 +1,30 @@
+{
+  "editors": [
+    {
+      "email": "gustavooliveira@superinfoproducts.com",
+      "name": "Gustavo Oliveira"
+    },
+    {
+      "email": "fernandaribeiro@superinfoproducts.com",
+      "name": "Fernanda Ribeiro"
+    },
+    {
+      "email": "lucasnoronha@superinfoproducts.com",
+      "name": "Lucas Noronha"
+    },
+    {
+      "email": "evellynsilva@superinfoproducts.com",
+      "name": "Evelyn Silva"
+    }
+  ],
+  "viewers": [
+    {
+      "email": "arturpc@superinfoproducts.com",
+      "name": "Artur Pc"
+    },
+    {
+      "email": "bernadoteles@superinfoproducts.com",
+      "name": "Bernado Teles"
+    }
+  ]
+}
