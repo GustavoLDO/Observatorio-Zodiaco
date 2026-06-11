@@ -1,4 +1,4 @@
-# Observatório Zodiacal
+# Observatório Zodiaco
 
 Projeto Next.js para guardar links de dashboards por constelação do zodíaco.
 
