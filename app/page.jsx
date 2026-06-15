@@ -17,6 +17,12 @@ const CASAS = [
   { signo: 'Peixes', simbolo: '♓', descricao: 'Constelação mutável de água', pontos: [[16, 30], [38, 44], [55, 56], [74, 44], [96, 30]], linhas: [[0, 1], [1, 2], [2, 3], [3, 4]] },
 ];
 
+const STATUS_LABELS = {
+  ativo: 'Ativo',
+  manutencao: 'Em manutenção',
+  pausado: 'Pausado',
+};
+
 function normalizarUrl(url) {
   const limpa = String(url || '').trim();
   if (!limpa) return '';
@@ -67,6 +73,7 @@ function planilhaParaDados(planilha) {
       nome: (linha.nome || '').trim(),
       area: (linha.area || '').trim(),
       url: normalizarUrl(linha.url || ''),
+      status: linha.status || 'ativo',
     };
     return acc;
   }, {});
@@ -80,6 +87,7 @@ function dadosParaPlanilha(dados) {
       nome: item.nome || '',
       area: item.area || '',
       url: item.url || '',
+      status: item.status || 'ativo',
     };
   });
 }
@@ -109,7 +117,7 @@ export default function Home() {
   const [dados, setDados] = useState({});
   const [busca, setBusca] = useState('');
   const [editando, setEditando] = useState(null);
-  const [form, setForm] = useState({ nome: '', area: '', url: '' });
+  const [form, setForm] = useState({ nome: '', area: '', url: '', status: 'ativo' });
   const [erro, setErro] = useState('');
   const [carregando, setCarregando] = useState(true);
 
@@ -208,13 +216,13 @@ export default function Home() {
   function abrirModal(casa) {
     const item = dados[casa.signo] || {};
     setEditando(casa);
-    setForm({ nome: item.nome || '', area: item.area || '', url: item.url || '' });
+    setForm({ nome: item.nome || '', area: item.area || '', url: item.url || '', status: item.status || 'ativo' });
     setErro('');
   }
 
   function fecharModal() {
     setEditando(null);
-    setForm({ nome: '', area: '', url: '' });
+    setForm({ nome: '', area: '', url: '', status: 'ativo' });
   }
 
   async function salvarAtual() {
@@ -225,6 +233,7 @@ export default function Home() {
         nome: form.nome.trim(),
         area: form.area.trim(),
         url: normalizarUrl(form.url),
+        status: form.status || 'ativo',
       },
     };
 
@@ -240,7 +249,7 @@ export default function Home() {
     if (!editando) return;
     const proximosDados = {
       ...dados,
-      [editando.signo]: { nome: '', area: '', url: '' },
+      [editando.signo]: { nome: '', area: '', url: '', status: 'pausado' },
     };
 
     try {
@@ -287,7 +296,7 @@ export default function Home() {
                 <>
                   <span className="label">Sessão ativa</span>
                   <strong>{formatarNomeSessao(user)}</strong>
-                  <p>{podeEditar ? 'Editor · visualiza e edita' : 'Visualizador · somente leitura'}</p>
+                  <p>{podeEditar ? 'Editor · visualiza e edita' : 'Visualizador · somente leiturkhjha'}</p>
                   <button className="btn btn-cancelar" type="button" onClick={sair}>Sair</button>
                 </>
               ) : (
@@ -324,6 +333,7 @@ export default function Home() {
                   {casasFiltradas.map((casa) => {
                     const item = dados[casa.signo] || {};
                     const temUrl = Boolean(item.url?.trim());
+                    const status = item.status || (temUrl ? 'ativo' : 'pausado');
 
                     return (
                       <article className={`card ${temUrl ? '' : 'vazio'}`} key={casa.signo}>
@@ -338,11 +348,12 @@ export default function Home() {
                               <div className="signo">{casa.signo}</div>
                               <div className="descricao">{casa.descricao}</div>
                             </div>
-                            <span className={`status-dot ${temUrl ? 'ativo' : ''}`} title={temUrl ? 'Dashboard configurado' : 'Sem link'} />
+                            <span className={`status-dot ${status}`} title={STATUS_LABELS[status]} />
                           </div>
                           <div className="meta">
                             {item.nome ? <div className="head-nome">{item.nome}</div> : null}
                             {item.area ? <div className="head-area">{item.area}</div> : null}
+                            <div className={`status-pill ${status}`}>{STATUS_LABELS[status]}</div>
                             {!item.nome && !item.area ? <div className="placeholder">Nenhum dashboard atribuído ainda.</div> : null}
                           </div>
                           <div className="card-actions">
@@ -385,8 +396,16 @@ export default function Home() {
               <input type="text" value={form.area} onChange={(event) => setForm({ ...form, area: event.target.value })} placeholder="Ex.: Vendas" />
             </div>
             <div className="campo">
-              <label>Link do Dashboard (URL)</label>
-              <input type="url" value={form.url} onChange={(event) => setForm({ ...form, url: event.target.value })} placeholder="https://..." />
+              <label htmlFor="dashboard-url">Link do Dashboard (URL)</label>
+              <input id="dashboard-url" type="url" value={form.url} onChange={(event) => setForm({ ...form, url: event.target.value })} placeholder="https://..." />
+            </div>
+            <div className="campo">
+              <label htmlFor="dashboard-status">Status</label>
+              <select id="dashboard-status" value={form.status} onChange={(event) => setForm({ ...form, status: event.target.value })}>
+                <option value="ativo">Ativo</option>
+                <option value="manutencao">Em manutenção</option>
+                <option value="pausado">Pausado</option>
+              </select>
             </div>
             <div className="modal-actions">
               <button className="btn btn-cancelar" type="button" onClick={fecharModal}>Cancelar</button>

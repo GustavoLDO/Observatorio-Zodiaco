@@ -26,6 +26,12 @@ function normalizarUrl(url) {
   return /^https?:\/\//i.test(limpa) ? limpa : `https://${limpa}`;
 }
 
+function normalizarStatus(status) {
+  const valor = String(status || '').trim().toLowerCase();
+  if (['ativo', 'manutencao', 'pausado'].includes(valor)) return valor;
+  return 'ativo';
+}
+
 function sanitizePlanilha(input) {
   if (!Array.isArray(input)) {
     throw new Error('A planilha deve ser uma lista.');
@@ -38,6 +44,7 @@ function sanitizePlanilha(input) {
       nome: String(linha.nome || '').trim(),
       area: String(linha.area || '').trim(),
       url: normalizarUrl(linha.url),
+      status: normalizarStatus(linha.status),
     };
   });
 }

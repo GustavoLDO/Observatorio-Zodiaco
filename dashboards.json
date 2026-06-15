@@ -3,72 +3,84 @@
     "constelacao": "Áries",
     "nome": "Fernanda",
     "area": "Financeiro",
-    "url": "https://app.powerbi.com/groups/me/reports/27ccb7ff-8e5a-4ad7-904f-b786c5777928/9afed616a26158dc65c8?experience=power-bi"
+    "url": "https://app.powerbi.com/groups/me/reports/27ccb7ff-8e5a-4ad7-904f-b786c5777928/9afed616a26158dc65c8?experience=power-bi",
+    "status": "manutencao"
   },
   {
     "constelacao": "Touro",
     "nome": "",
     "area": "",
-    "url": ""
+    "url": "",
+    "status": "ativo"
   },
   {
     "constelacao": "Gêmeos",
     "nome": "",
     "area": "",
-    "url": ""
+    "url": "",
+    "status": "ativo"
   },
   {
     "constelacao": "Câncer",
     "nome": "",
     "area": "",
-    "url": ""
+    "url": "",
+    "status": "ativo"
   },
   {
     "constelacao": "Leão",
     "nome": "",
     "area": "",
-    "url": ""
+    "url": "",
+    "status": "ativo"
   },
   {
     "constelacao": "Virgem",
     "nome": "",
     "area": "",
-    "url": ""
+    "url": "",
+    "status": "ativo"
   },
   {
     "constelacao": "Libra",
     "nome": "",
     "area": "",
-    "url": ""
+    "url": "",
+    "status": "ativo"
   },
   {
     "constelacao": "Escorpião",
     "nome": "",
     "area": "",
-    "url": ""
+    "url": "",
+    "status": "ativo"
   },
   {
     "constelacao": "Sagitário",
     "nome": "",
     "area": "",
-    "url": ""
+    "url": "",
+    "status": "ativo"
   },
   {
     "constelacao": "Capricórnio",
     "nome": "",
     "area": "",
-    "url": ""
+    "url": "",
+    "status": "ativo"
   },
   {
     "constelacao": "Aquário",
     "nome": "",
     "area": "",
-    "url": ""
+    "url": "",
+    "status": "ativo"
   },
   {
     "constelacao": "Peixes",
     "nome": "",
     "area": "",
-    "url": ""
+    "url": "",
+    "status": "ativo"
   }
 ]

@@ -280,6 +280,16 @@ footer,
   background: var(--green);
 }
 
+.status-dot.manutencao {
+  color: #d8b84a;
+  background: #d8b84a;
+}
+
+.status-dot.pausado {
+  color: #dc6868;
+  background: #dc6868;
+}
+
 .workspace {
   min-height: calc(100vh - 48px);
   border-radius: 22px;
@@ -415,7 +425,8 @@ footer,
 }
 
 .toolbar input,
-.campo input {
+.campo input,
+.campo select {
   width: 100%;
   border: 1px solid rgba(214,184,106,0.24);
   outline: none;
@@ -431,7 +442,8 @@ footer,
 }
 
 .toolbar input:focus,
-.campo input:focus {
+.campo input:focus,
+.campo select:focus {
   border-color: var(--gold);
   box-shadow: 0 0 0 4px rgba(214,184,106,0.08);
 }
@@ -611,6 +623,31 @@ footer,
   font-size: 0.75rem;
 }
 
+.status-pill {
+  display: inline-flex;
+  margin-top: 7px;
+  margin-left: 6px;
+  padding: 4px 8px;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 999px;
+  font-size: 0.75rem;
+}
+
+.status-pill.ativo {
+  color: #9ee6ba;
+  background: rgba(99, 200, 141, 0.12);
+}
+
+.status-pill.manutencao {
+  color: #ead27a;
+  background: rgba(216, 184, 74, 0.12);
+}
+
+.status-pill.pausado {
+  color: #efa2a2;
+  background: rgba(220, 104, 104, 0.12);
+}
+
 .placeholder {
   font-size: 0.82rem;
   font-style: italic;
@@ -717,7 +754,8 @@ footer,
   font-size: 0.8rem;
 }
 
-.campo input {
+.campo input,
+.campo select {
   min-height: 42px;
   padding: 10px 12px;
   border-radius: 9px;
